@@ -1,5 +1,7 @@
 # RKFlipKit
 
+[![JitPack](https://jitpack.io/v/bahaar208/RKFlipKit.svg)](https://jitpack.io/#bahaar208/RKFlipKit) · [Release 1.0.0](https://github.com/bahaar208/RKFlipKit/releases/tag/1.0.0) · [Download AAR](https://github.com/bahaar208/RKFlipKit/releases/download/1.0.0/rkflipkit-release.aar)
+
 Flip between two Android views with `card.flip()`. Show a question and its answer, turn a photo over to reveal its details, or switch between a summary and an interactive list. Both sides stay in memory. A checked box stays checked, and a list keeps its scroll position when you flip back.
 
 **Android 5.0+ (API 21)** · **Java and Kotlin** · **12 animation styles** · **No runtime dependencies** · [MIT](LICENSE)
@@ -24,39 +26,7 @@ The [sample layout](sample/src/main/res/layout/activity_main.xml) uses two ordin
 
 Set your app's `minSdk` to 21 or higher. Choose one installation method, then sync Gradle.
 
-### Local AAR
-
-From the root of this repository, build the release AAR in Windows PowerShell.
-
-```powershell
-.\gradlew.bat :rkflipkit:assembleRelease
-```
-
-On macOS or Linux, run `./gradlew :rkflipkit:assembleRelease`.
-
-Copy `rkflipkit/build/outputs/aar/rkflipkit-release.aar` into **`app/libs/`** in the receiving project. Create the `libs` folder alongside the app module's `src` folder if it is missing.
-
-Add this dependency to `app/build.gradle.kts` or `app/build.gradle`. The same syntax works in both.
-
-```kotlin
-dependencies {
-    implementation(files("libs/rkflipkit-release.aar"))
-}
-```
-
-### Project module
-
-If the app and library share a Gradle project, add `include(":rkflipkit")` to the project's settings file and add the dependency below to the app module. This is how the [sample app](sample/build.gradle) uses the library.
-
-```kotlin
-dependencies {
-    implementation(project(":rkflipkit"))
-}
-```
-
-### JitPack for tagged releases
-
-Check the [JitPack build list](https://jitpack.io/#bahaar208/RKFlipKit) for a successful build of the [Git tag](https://github.com/bahaar208/RKFlipKit/tags) you want. **Until a build is available, use the AAR or project module above.**
+### Gradle with JitPack
 
 Add the JitPack repository inside the existing `dependencyResolutionManagement.repositories` block in `settings.gradle.kts` or `settings.gradle`. Keep the other repositories your app uses.
 
@@ -73,11 +43,35 @@ dependencyResolutionManagement {
 }
 ```
 
-In the app module, replace `TAG` with the exact tag from that build, including any leading `v`.
+Add RKFlipKit to the app module in `app/build.gradle.kts` or `app/build.gradle`.
 
 ```kotlin
 dependencies {
-    implementation("com.github.bahaar208:RKFlipKit:TAG")
+    implementation("com.github.bahaar208:RKFlipKit:1.0.0")
+}
+```
+
+### Local AAR
+
+[Download rkflipkit-release.aar](https://github.com/bahaar208/RKFlipKit/releases/download/1.0.0/rkflipkit-release.aar) from the 1.0.0 release. Copy it to **`app/libs/`** in your app. Create the `libs` folder alongside the app module's `src` folder if it is missing.
+
+To build the AAR from source, run `.\gradlew.bat :rkflipkit:assembleRelease` in Windows PowerShell or `./gradlew :rkflipkit:assembleRelease` on macOS or Linux from the repository root. The file appears at `rkflipkit/build/outputs/aar/rkflipkit-release.aar`.
+
+Add this dependency to `app/build.gradle.kts` or `app/build.gradle`. The same syntax works in both.
+
+```kotlin
+dependencies {
+    implementation(files("libs/rkflipkit-release.aar"))
+}
+```
+
+### Project module
+
+If the app and library share a Gradle project, add `include(":rkflipkit")` to the project's settings file and add the dependency below to the app module. This is how the [sample app](sample/build.gradle) uses the library.
+
+```kotlin
+dependencies {
+    implementation(project(":rkflipkit"))
 }
 ```
 
