@@ -6,12 +6,18 @@ Flip between two Android views with `card.flip()`. Show a question and its answe
 
 **Android 5.0+ (API 21)** · **Java and Kotlin** · **12 animation styles** · **No runtime dependencies** · [MIT](LICENSE)
 
-[Install](#installation) · [Quick start](#quick-start) · [Styles](#animation-styles) · [Touch](#touch-and-interactive-controls) · [Examples](#images-and-layouts) · [RecyclerView](#recyclerview) · [Auto flip](#auto-flip) · [Callbacks](#state-and-callbacks) · [API](#api-reference)
+[Short demo](#short-demo) · [Full demo](#full-demo) · [Install](#getting-started--installation) · [Quick start](#quick-start) · [Styles](#animation-styles) · [Touch](#touch-and-interactive-controls) · [Examples](#images-and-layouts) · [RecyclerView](#recyclerview) · [Auto flip](#auto-flip) · [Callbacks](#state-and-callbacks) · [API](#api-reference)
+
+## Short demo
+
+Watch the same card flip between day and night with **Page turn**, **Cube**, **3D** and **Deck** in a 7-second loop.
 
 <p align="center">
-  <a href="sample/src/main/res/drawable-nodpi/developer_studio.png">
-    <img src="sample/src/main/res/drawable-nodpi/developer_studio.png" width="310" alt="Front and back of the sample developer card. The same desk appears in daylight on the front and at night on the back.">
-  </a>
+  <img src="docs/rkflipkit-short.gif" width="294" alt="The developer card turns like a page, rotates like a cube, flips in 3D and fans out like a deck.">
+</p>
+
+<p align="center">
+  <a href="#full-demo">Compare all 12 styles in the full demo ↓</a>
 </p>
 
 ## Try the sample
@@ -20,18 +26,37 @@ Open the project in Android Studio with **JDK 17** and **Android SDK Platform 35
 
 The sample starts with a horizontal **Page turn** set to **750 ms**. Tap **Flip card** twice before the turn finishes to see it reverse. Then try all 12 styles, switch between horizontal and vertical motion, or adjust the duration from 200 to 1,500 ms. **Auto flip** waits 2.4 seconds between turns.
 
-The [sample layout](sample/src/main/res/layout/activity_main.xml) uses two ordinary `ImageView` children. [MainActivity](sample/src/main/java/rk/bahaar208/rkflipkit/sample/MainActivity.java) splits the illustration above into two images when the screen opens. You can supply separate drawables in your own app.
+The [sample layout](sample/src/main/res/layout/activity_main.xml) uses two ordinary `ImageView` children. [MainActivity](sample/src/main/java/rk/bahaar208/rkflipkit/sample/MainActivity.java) splits the [day and night illustration](sample/src/main/res/drawable-nodpi/developer_studio.png) into two images when the screen opens. You can supply separate drawables in your own app.
 
-## Installation
+## Getting Started / Installation
 
-Set your app's `minSdk` to 21 or higher. Choose one installation method, then sync Gradle.
+RKFlipKit requires Android 5.0 or later (`minSdk` 21). To install it through JitPack, follow both steps below. At each step, use **one** example matching the file you’re editing. Both Groovy and Kotlin DSL work with Java and Kotlin apps.
 
-### Gradle with JitPack
+### 1. Add JitPack Repository
 
-Add the JitPack repository inside the existing `dependencyResolutionManagement.repositories` block in `settings.gradle.kts` or `settings.gradle`. Keep the other repositories your app uses.
+Open the settings file at the project root. If `dependencyResolutionManagement` already exists, add only the `maven { ... }` block inside its `repositories` section. Keep your existing repositories and repository mode. The `content` filter limits JitPack lookups to the `com.github.bahaar208` group.
+
+**For Groovy (`settings.gradle`)**
+
+```groovy
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url 'https://jitpack.io'
+            content { includeGroup('com.github.bahaar208') }
+        }
+    }
+}
+```
+
+**For Kotlin DSL (`settings.gradle.kts`)**
 
 ```kotlin
 dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
         mavenCentral()
@@ -43,7 +68,19 @@ dependencyResolutionManagement {
 }
 ```
 
-Add RKFlipKit to the app module in `app/build.gradle.kts` or `app/build.gradle`.
+### 2. Add Library Dependency
+
+Open the **`:app` module** build file. If it already has a `dependencies` block, add just the `implementation` line.
+
+**For Groovy (`app/build.gradle`)**
+
+```groovy
+dependencies {
+    implementation 'com.github.bahaar208:RKFlipKit:1.0.0'
+}
+```
+
+**For Kotlin DSL (`app/build.gradle.kts`)**
 
 ```kotlin
 dependencies {
@@ -51,7 +88,13 @@ dependencies {
 }
 ```
 
-### Local AAR
+Click **Sync Now** in Android Studio. Once Gradle finishes, follow the [quick start](#quick-start) to create your first flip.
+
+### Other installation methods
+
+If you installed RKFlipKit through JitPack, skip this section. Otherwise, choose one of the following options.
+
+#### Local AAR
 
 [Download rkflipkit-release.aar](https://github.com/bahaar208/RKFlipKit/releases/download/1.0.0/rkflipkit-release.aar) from the 1.0.0 release. Copy it to **`app/libs/`** in your app. Create the `libs` folder alongside the app module's `src` folder if it is missing.
 
@@ -65,7 +108,7 @@ dependencies {
 }
 ```
 
-### Project module
+#### Project module
 
 If the app and library share a Gradle project, add `include(":rkflipkit")` to the project's settings file and add the dependency below to the app module. This is how the [sample app](sample/build.gradle) uses the library.
 
@@ -201,6 +244,18 @@ card.flip();
 | Blinds | `blinds` | `BLINDS` | Up to seven strips open in sequence to expose the back. |
 | Iris | `iris` | `IRIS` | A circular opening expands from a point near one edge until it covers the card. |
 | Deck | `deck` | `DECK` | The two sides fan apart, tilt in opposite directions and trade places like playing cards. |
+
+### Full demo
+
+The 86-second loop follows the table from **2D** to **Deck**. Each style flips horizontally and vertically at **400 ms**, then repeats both directions at **1,200 ms**. The last part shows edge taps, the Reverse switch, a second tap on **Flip card** to reverse a turn and Auto flip.
+
+<p align="center">
+  <img src="docs/rkflipkit-demo.gif" width="294" alt="The sample cycles through all 48 style, direction and speed combinations. A progress bar tracks the style, and the controls highlight each setting.">
+</p>
+
+<p align="center">
+  <a href="#short-demo">Back to the short demo ↑</a> · <a href="docs/rkflipkit-styles.mp4?raw=true">Download the 12-style overview (MP4, 22 seconds)</a>
+</p>
 
 ### Direction and reverse
 
