@@ -1,0 +1,58 @@
+plugins {
+    id 'com.android.library'
+    id 'maven-publish'
+}
+
+android {
+    namespace 'rk.bahaar208.rkflipkit'
+    compileSdk 35
+    defaultConfig { minSdk 21 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    publishing {
+        singleVariant('release') { withSourcesJar() }
+    }
+    testOptions.unitTests.includeAndroidResources = true
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+    testImplementation 'androidx.recyclerview:recyclerview:1.4.0'
+}
+
+// Keep the MIT notice in the published source archive as well as the AAR.
+tasks.withType(Jar).configureEach {
+    if (name == 'sourceReleaseJar') from(rootProject.file('LICENSE'))
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+                groupId = findProperty('publicationGroup') ?: 'rk.bahaar208.rkflipkit'
+                artifactId = findProperty('publicationArtifact') ?: 'rkflipkit'
+                version = findProperty('publicationVersion') ?: '1.0.0'
+                pom {
+                    name = 'RKFlipKit'
+                    description = 'Two-sided Android views with reversible flip animations'
+                    licenses {
+                        license {
+                            name = 'MIT License'
+                            url = 'https://opensource.org/license/mit/'
+                            distribution = 'repo'
+                        }
+                    }
+                    developers {
+                        developer {
+                            name = 'Rahamtullah Momand (RK- Bahaar)'
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

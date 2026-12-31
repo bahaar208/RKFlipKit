@@ -1,0 +1,28 @@
+<resources>
+    <declare-styleable name="RKFlipView">
+        <!-- Keep the XML enum values in sync with RKFlipView.FlipDirection and RKFlipView.FlipStyle. -->
+        <attr name="flipDirection" format="enum">
+            <enum name="horizontal" value="0"/>
+            <enum name="vertical" value="1"/>
+        </attr>
+        <attr name="flipStyle" format="enum">
+            <enum name="flip_2d" value="0"/>
+            <enum name="flip_3d" value="1"/>
+            <enum name="zoom_3d" value="2"/>
+            <enum name="hinge" value="3"/>
+            <enum name="spin" value="4"/>
+            <enum name="slide" value="5"/>
+            <enum name="cube" value="6"/>
+            <enum name="reveal" value="7"/>
+            <enum name="page_turn" value="8"/>
+            <enum name="blinds" value="9"/>
+            <enum name="iris" value="10"/>
+            <enum name="deck" value="11"/>
+        </attr>
+        <attr name="flipDuration" format="integer"/>
+        <attr name="flipOnTouch" format="boolean"/>
+        <attr name="flipReverse" format="boolean"/>
+        <attr name="flipAutoInterval" format="integer"/>
+        <attr name="flipShowBack" format="boolean"/>
+    </declare-styleable>
+</resources>

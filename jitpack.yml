@@ -1,0 +1,4 @@
+jdk:
+  - openjdk17
+install:
+  - ./gradlew :rkflipkit:publishReleasePublicationToMavenLocal -PpublicationGroup="$GROUP" -PpublicationArtifact="$ARTIFACT" -PpublicationVersion="$VERSION"

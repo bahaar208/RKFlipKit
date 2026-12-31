@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">RKFlipKit</string>
+    <string name="auto">Auto flip</string>
+    <string name="reverse">Reverse</string>
+    <string name="card_front">Front of RK- Bahaar’s developer card. Daytime studio, card ending in 0208, expiry 08/20.</string>
+    <string name="card_back">Back of RK- Bahaar’s developer card. Night studio, signature, masked security code and card.flip().</string>
+    <string name="flip">Flip card</string>
+    <string name="style">Flip style</string>
+    <string name="horizontal">Horizontal</string>
+    <string name="vertical">Vertical</string>
+    <string name="duration">Duration</string>
+    <string name="millis">%1$d ms</string>
+    <string name="hint_horizontal">Tap the left or right edge to flip.</string>
+    <string name="hint_vertical">Tap the top or bottom edge to flip.</string>
+    <string-array name="styles">
+        <item>2D</item><item>3D</item><item>Zoom</item><item>Hinge</item>
+        <item>Spin</item><item>Slide</item><item>Cube</item><item>Reveal</item>
+        <item>Page turn</item><item>Blinds</item><item>Iris</item><item>Deck</item>
+    </string-array>
+</resources>
